@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#081420" />
+    <title>Keep Alive V2.0 by MALZ | Anime Zombie Survival</title>
+    <meta
+      name="description"
+      content="Pertahankan dua bumbung daripada serangan zombi bersama lapan heroin anime. Main 50 gelombang dan mod Endless dalam permainan pixel art untuk PC dan telefon."
+    />
+    <meta name="author" content="MALZ" />
+    <link rel="canonical" href="https://malzofficially-png.github.io/keep-alive/" />
+    <link rel="icon" type="image/png" href="Assets/png/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:title" content="Keep Alive V2.0 by MALZ | Anime Zombie Survival" />
+    <meta
+      property="og:description"
+      content="Pertahankan dua bumbung daripada serangan zombi bersama lapan heroin anime. Main 50 gelombang dan mod Endless dalam permainan pixel art untuk PC dan telefon."
+    />
+    <meta property="og:url" content="https://malzofficially-png.github.io/keep-alive/" />
+    <meta
+      property="og:image"
+      content="https://malzofficially-png.github.io/keep-alive/docs/keep-alive.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Akari di atas bumbung kota waktu senja dalam Keep Alive" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Keep Alive V2.0 by MALZ | Anime Zombie Survival" />
+    <meta
+      name="twitter:description"
+      content="Pertahankan dua bumbung daripada serangan zombi bersama lapan heroin anime. Main 50 gelombang dan mod Endless dalam permainan pixel art untuk PC dan telefon."
+    />
+    <meta
+      name="twitter:image"
+      content="https://malzofficially-png.github.io/keep-alive/docs/keep-alive.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Keep Alive",
+        "version": "2.0",
+        "author": { "@type": "Person", "name": "MALZ" },
+        "genre": ["Survival", "Action"],
+        "description": "Pertahankan dua bumbung daripada serangan zombi bersama lapan heroin anime. Main 50 gelombang dan mod Endless dalam permainan pixel art untuk PC dan telefon.",
+        "url": "https://malzofficially-png.github.io/keep-alive/",
+        "image": "https://malzofficially-png.github.io/keep-alive/docs/keep-alive.png",
+        "inLanguage": "ms",
+        "gamePlatform": "Web browser",
+        "playMode": "https://schema.org/SinglePlayer",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="stylesheet" href="Assets/css/styles.css" />
+  </head>
+  <body class="onHome">
+    <main>
+      <svg width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+        <defs>
+          <symbol id="gemIcon" viewBox="0 0 22 18">
+            <path d="M5 0h12l5 6-11 12L0 6z" fill="#071930" />
+            <path d="M5 1h12l4 5-10 11L1 6Z" fill="#42dbff" />
+            <path d="M1 6h20L11 17Z" fill="#2880ee" />
+            <path d="M6 6h10l-5 11z" fill="#50e0ff" />
+            <path d="m6 6 3-5h4l3 5z" fill="#b6ffff" />
+            <path d="M5 1h4L6 6H1z" fill="#6cf6ff" />
+            <path d="M3 4h4V2H5z" fill="white" />
+          </symbol>
+        </defs>
+      </svg>
+      <section id="home">
+        <canvas id="night"></canvas>
+        <div id="account">
+          <canvas id="av" width="64" height="64"></canvas>
+          <div id="pilot"></div>
+        </div>
+        <div id="menu">
+          <div id="mast">
+            <canvas width="242" height="151" id="titleArt" aria-label="Keep alive"></canvas>
+            <div id="strap">ANIME ZOMBIE SURVIVAL</div>
+          </div>
+          <div class="hrow">
+            <button class="launch" id="begin" data-a="begin">
+              <svg viewBox="0 0 20 20"><path d="M4 1L19 10 4 19Z" /></svg>
+              PLAY
+            </button>
+            <button id="continue" data-a="continue">CONTINUE</button>
+          </div>
+          <nav id="mainnav"></nav>
+        </div>
+        <div id="rail"></div>
+        <button id="event" data-a="page" data-n="missions"></button>
+      </section>
+      <button id="wallet" data-a="page" data-n="shop">
+        <svg><use href="#gemIcon" /></svg>
+        <span id="cash"></span>
+        <b>+</b>
+      </button>
+      <div id="moves">
+        <button data-a="dash" id="dash"></button>
+        <button data-a="ability" id="skill"></button>
+        <button data-a="ult" id="ult"></button>
+        <button data-a="page" data-n="build" id="buildKey"></button>
+      </div>
+      <div id="placing" hidden>
+        <span id="placeText"></span>
+        <button data-a="rotate">PUTAR</button>
+        <button data-a="cancel">BATAL</button>
+      </div>
+      <div id="cut" hidden>
+        <canvas id="cutFace" width="96" height="96"></canvas>
+        <div>
+          <small id="callout"></small>
+          <strong id="moveTitle"></strong>
+        </div>
+      </div>
+      <section id="sheet" hidden>
+        <article>
+          <header>
+            <div>
+              <small id="above">KEEP ALIVE / V2.0</small>
+              <h2 id="name"></h2>
+            </div>
+            <button data-a="close" aria-label="Tutup">×</button>
+          </header>
+          <div id="inside"></div>
+        </article>
+      </section>
+      <div id="message" hidden role="status"></div>
+      <div id="boot">
+        <canvas id="zface" width="96" height="78"></canvas>
+        <strong>
+          KEEP
+          <em>ALIVE</em>
+        </strong>
+        <div><i id="progress"></i></div>
+        <small id="loadLabel">Memuat bandar…</small>
+      </div>
+      <div id="rotateNotice">
+        <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="4">
+          <g transform="rotate(-28 50 45)">
+            <rect x="16" y="26" width="68" height="38" rx="6" fill="#10182B" />
+            <path d="M75 39v12" />
+          </g>
+          <path d="M10 35Q14 8 53 7l-11-6M91 54Q84 82 47 82l10 6" fill="none" />
+        </svg>
+        <strong>Putar ke posisi melintang</strong>
+        <p>Keep Alive V2.0 dimainkan dalam mod landskap.</p>
+      </div>
+      <canvas id="world" aria-label="Dua bumbung apartmen dan jambatan"></canvas>
+      <div id="shade"></div>
+      <div id="hurt"></div>
+      <div id="brand">
+        <canvas width="720" height="152" id="logo" aria-label="Keep alive"></canvas>
+        <div id="vital">
+          <svg id="heart" viewBox="0 0 16 14">
+            <path d="M2 1h4v2h4V1h4v2h2v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V8H0V3h2z" />
+            <path fill="#ffb7a6" d="M2 3h3v1H3v2H2z" />
+          </svg>
+          <div id="track"><div id="hp"></div></div>
+          <span id="life">100</span>
+        </div>
+      </div>
+      <div id="stats">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 0h6v2H9zM16.5 5.5 20 2l2 2-3.5 3.5z" />
+          <circle cx="12" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M11 6h2v8h-2z" />
+        </svg>
+        <span id="time">00:00</span>
+        <i></i>
+        <span id="waveTag">WAVE 01</span>
+        <i></i>
+        <svg viewBox="0 0 24 24">
+          <path
+            fill-rule="evenodd"
+            d="M6 2h12v2h3v3h2v10h-4v5h-4v-3h-2v3h-2v-3H9v3H5v-5H1V7h2V4h3zm-2 8v5h6v-4zm10 1v4h6v-5zm-3 6h2l-1-3z"
+          />
+        </svg>
+        <span id="score">00</span>
+        <span id="trackWave"></span>
+      </div>
+      <div id="waveHUD"></div>
+      <div id="bossbar" hidden>
+        <span id="bossName"></span>
+        <span id="bossfill"></span>
+      </div>
+      <div id="alert" hidden role="status"></div>
+      <div id="tools">
+        <button id="sound" aria-label="Senyapkan bunyi">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8h5l6-5v18l-6-5H2z" />
+            <path
+              id="waves"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M16 7q5 5 0 10M19 4q8 8 0 16"
+            />
+          </svg>
+        </button>
+        <button id="full" aria-label="Skrin penuh">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"
+            />
+          </svg>
+        </button>
+        <button id="pause" aria-label="Jeda">
+          <svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" /></svg>
+        </button>
+      </div>
+      <div id="stick" role="group" aria-label="Analog gerak">
+        <svg viewBox="0 0 100 100">
+          <path id="arrow" d="M44 13 50 6 56 13Z" />
+          <use href="#arrow" transform="rotate(90 50 50)" />
+          <use href="#arrow" transform="rotate(180 50 50)" />
+          <use href="#arrow" transform="rotate(270 50 50)" />
+        </svg>
+        <div id="knob"></div>
+      </div>
+      <div id="actions">
+        <div id="mode">
+          <button id="auto" aria-pressed="true">AUTO</button>
+          <button id="manual" aria-pressed="false">MANUAL</button>
+        </div>
+        <button id="fire" aria-label="Tembak">
+          <svg viewBox="0 0 60 60">
+            <g stroke="currentColor" fill="none" stroke-width="3.4">
+              <circle cx="30" cy="30" r="21" />
+              <path d="M30 1v16m0 26v16M1 30h16m26 0h16" />
+            </g>
+            <circle cx="30" cy="30" r="4" />
+          </svg>
+        </button>
+      </div>
+      <div id="overlay" hidden>
+        <section class="dialog">
+          <div id="victory"></div>
+          <h1 id="heading"></h1>
+          <div id="result"></div>
+          <button id="resume" class="primary">SAMBUNG</button>
+          <button id="reset">MULA SEMULA</button>
+          <div id="pauseOps">
+            <button id="optionsBtn">SETTINGS</button>
+            <button id="homeBtn">MENU UTAMA</button>
+            <button id="wearBtn">KEDAI</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <noscript>Aktifkan JavaScript untuk bermain Keep Alive by MALZ.</noscript>
+    <script src="Assets/js/engine.js"></script>
+    <script src="Assets/js/assets.js"></script>
+    <script src="Assets/js/data.js"></script>
+    <script src="Assets/js/menu.js"></script>
+    <script src="Assets/js/defense.js"></script>
+    <script src="Assets/js/battle.js"></script>
+    <script src="Assets/js/effects.js"></script>
+    <script src="Assets/js/events.js"></script>
+    <script src="Assets/js/renderer.js"></script>
+  </body>
+</html>
